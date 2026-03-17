@@ -2,12 +2,20 @@ from flask import Flask, render_template, request, redirect, url_for, flash, jso
 import os
 from flask_login import LoginManager, login_user, login_required, logout_user, current_user
 from werkzeug.security import generate_password_hash, check_password_hash
+from flask_cors import CORS
 from models import db, User, Appliance
 
 app = Flask(__name__)
+# Enable CORS for all routes - adjust origins in production if needed
+CORS(app, supports_credentials=True)
+
 app.config['SECRET_KEY'] = 'super-secret-energy-key-2026'
 app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///energy.db'
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
+
+# Session settings for cross-domain cookies
+app.config['SESSION_COOKIE_SAMESITE'] = 'None'
+app.config['SESSION_COOKIE_SECURE'] = True  # Must be True for SameSite=None
 
 db.init_app(app)
 with app.app_context():
@@ -16,6 +24,10 @@ with app.app_context():
 login_manager = LoginManager()
 login_manager.login_view = 'login'
 login_manager.init_app(app)
+
+@app.route('/health')
+def health():
+    return jsonify({'status': 'healthy', 'message': 'Energy Sences API is running'})
 
 @login_manager.user_loader
 def load_user(user_id):

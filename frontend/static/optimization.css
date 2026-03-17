@@ -1,0 +1,233 @@
+﻿/* Optimization Page Specific Styles */
+
+.optimization-page {
+    /* Extending main-content styles from dashboard.css */
+}
+
+/* Header Impact Summary */
+.impact-summary {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: rgba(16, 185, 129, 0.1);
+    border: 1px solid rgba(16, 185, 129, 0.3);
+    padding: 10px 16px;
+    border-radius: 12px;
+}
+
+.impact-label {
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+.impact-value {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--success-color);
+}
+
+/* Filter Bar */
+.suggestion-filters {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    padding-bottom: 8px; /* For scrollbar */
+    margin-bottom: 8px;
+}
+
+.filter-btn {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    color: var(--text-secondary);
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s;
+    white-space: nowrap;
+}
+
+.filter-btn:hover {
+    background: rgba(0, 0, 0, 0.03);
+    color: var(--text-primary);
+}
+
+.filter-btn.active {
+    background: rgba(0, 246, 255, 0.1);
+    border-color: rgba(0, 246, 255, 0.4);
+    color: var(--primary-color);
+}
+
+/* Suggestions Grid Layout */
+.suggestions-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 24px;
+    align-items: start;
+}
+
+/* Beautiful Suggestion Card */
+.suggestion-card {
+    background: var(--card-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+    padding: 24px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    animation: fadeInUp 0.5s ease-out forwards;
+}
+
+.suggestion-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(0, 246, 255, 0.4);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4), inset 0 0 20px rgba(0, 246, 255, 0.05);
+}
+
+/* Priority Indicator Band */
+.suggestion-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: var(--text-secondary);
+}
+
+.suggestion-card.priority-high::before { background: var(--danger-color); }
+.suggestion-card.priority-medium::before { background: var(--warning-color); }
+.suggestion-card.priority-low::before { background: var(--success-color); }
+
+/* Card Header */
+.sug-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 16px;
+}
+
+.sug-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.icon-cyan { background: rgba(0, 246, 255, 0.1); color: var(--primary-color); }
+.icon-blue { background: rgba(0, 81, 255, 0.1); color: var(--accent-color); }
+.icon-yellow { background: rgba(234, 179, 8, 0.1); color: var(--warning-color); }
+.icon-purple { background: rgba(139, 92, 246, 0.1); color: #a78bfa; }
+
+.sug-badges {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 6px;
+}
+
+.badge {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.badge-tag { background: rgba(255, 255, 255, 0.1); color: var(--text-primary); }
+.badge-savings { background: rgba(16, 185, 129, 0.15); color: var(--success-color); border: 1px solid rgba(16, 185, 129, 0.3); }
+
+/* Card Body */
+.sug-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 8px;
+    line-height: 1.3;
+}
+
+.sug-desc {
+    font-size: 14px;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+/* Expandable "How to do this" Section (CSS Trick with details/summary or JS) */
+.sug-action {
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    padding-top: 16px;
+}
+
+.sug-btn {
+    width: 100%;
+    padding: 10px;
+    background: transparent;
+    border: 1px solid var(--input-border);
+    color: var(--text-primary);
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.sug-btn:hover {
+    background: rgba(0, 0, 0, 0.03);
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+.sug-btn.implemented {
+    background: rgba(16, 185, 129, 0.1);
+    color: var(--success-color);
+    border-color: rgba(16, 185, 129, 0.3);
+}
+
+.sug-btn.implemented:hover {
+    background: rgba(16, 185, 129, 0.2);
+}
+
+/* Animations */
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Suggestion Staggering Animation (JS will apply delays) */
+.suggestion-card {
+    opacity: 0; /* Wait for animation */
+}
+
+/* Empty Filter State */
+.no-results {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--text-secondary);
+}
+
+/* Responsiveness */
+@media (max-width: 768px) {
+    .optimization-page .top-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+    }
+    
+    .suggestions-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
