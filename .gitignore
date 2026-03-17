@@ -1,0 +1,42 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Instance folder (SQLite DB, etc.)
+instance/
+
+# Environment variables
+.env
+
+# Log files
+*.log
+
+# IDE / Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS files
+Thumbs.db
+.DS_Store
+
+# Archives
+*.zip
+
+# Temporary files
+current_link.txt
+
+# PowerShell scripts (setup/migration helpers)
+*.ps1

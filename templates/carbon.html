@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Energy Sences | Carbon Footprint</title>
+    <meta name="description" content="Intelligent Electricity Conduction Analyser - Environmental Impact">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='carbon.css') }}">
+</head>
+<body>
+    <div class="background-container">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+        <div class="blob blob-4" style="background:var(--success-color); opacity: 0.5;"></div>
+        <div class="blob blob-eco"></div>
+    </div>
+
+    <div class="dashboard-wrapper">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar glass-card">
+            <div class="logo-container">
+                <div class="logo">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M13 2L3 14H12L11 22L21 10H12L13 2Z" fill="url(#paint0_linear)" stroke="none"/>
+                        <defs>
+                            <linearGradient id="paint0_linear" x1="12" y1="2" x2="12" y2="22" gradientUnits="userSpaceOnUse">
+                                <stop stop-color="#00F6FF"/>
+                                <stop offset="1" stop-color="#0051FF"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+                <h2>Energy Sences</h2>
+            </div>
+            
+            <nav class="nav-menu">
+                <a href="{{ url_for('dashboard') }}" class="nav-item">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+                    Dashboard
+                </a>
+                <a href="{{ url_for('appliances') }}" class="nav-item">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2" ry="2"></rect><circle cx="12" cy="14" r="4"></circle><line x1="12" y1="6" x2="12.01" y2="6"></line></svg>
+                    Appliances
+                </a>
+                <a href="{{ url_for('analytics') }}" class="nav-item">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                    Analytics
+                </a>
+                <a href="{{ url_for('prediction') }}" class="nav-item">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                    AI Prediction
+                </a>
+                <a href="{{ url_for('optimization') }}" class="nav-item">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                    Optimization
+                </a>
+                <a href="{{ url_for('carbon') }}" class="nav-item active">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path></svg>
+                    Carbon Footprint
+                </a>
+                                <a href="{{ url_for('profile') }}" class="nav-item">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                    My Profile
+                </a>
+<a href="{{ url_for('logout') }}" class="nav-item logout">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+                    Logout
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content carbon-page">
+            <header class="top-header glass-card">
+                <div class="greeting">
+                    <div class="eco-badge">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path></svg>
+                        Environmental Impact
+                    </div>
+                    <h1>Carbon Footprint Analysis</h1>
+                    <p class="sub-text">Track your household's CO2 emissions and environmental footprint</p>
+                </div>
+                
+                <div class="filters">
+                    <div class="date-selectors">
+                        <div class="select-wrapper">
+                            <select id="carbon-year">
+                                <option value="2026">2026</option>
+                                <option value="2025">2025</option>
+                                <option value="2024">2024</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- KPI Cards specific to Carbon -->
+            <section class="kpi-grid">
+                <!-- KPI 1: Total CO2 Emissions -->
+                <div class="kpi-card glass-card eco-card">
+                    <div class="kpi-icon icon-green">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
+                    </div>
+                    <div class="kpi-details">
+                        <p class="kpi-title">Total CO2 Emissions (YTD)</p>
+                        <h3 class="kpi-value">1.42 <span>Tons</span></h3>
+                        <p class="kpi-trend positive"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 6l-9.5 9.5-5-5L1 18"></path><polyline points="17 6 23 6 23 12"></polyline></svg> 12% lower than national avg</p>
+                    </div>
+                </div>
+
+                <!-- KPI 2: Equivalent Trees Planted -->
+                <div class="kpi-card glass-card eco-card highlight-eco">
+                    <div class="kpi-icon icon-green">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path></svg>
+                    </div>
+                    <div class="kpi-details">
+                        <p class="kpi-title">Trees Needed to Offset</p>
+                        <h3 class="kpi-value">68 <span>Trees</span></h3>
+                        <p class="kpi-trend positive"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 6l-9.5 9.5-5-5L1 18"></path><polyline points="17 6 23 6 23 12"></polyline></svg> Generating 5 offsets from solar</p>
+                    </div>
+                </div>
+
+                <!-- KPI 3: Carbon Intensity -->
+                <div class="kpi-card glass-card eco-card">
+                    <div class="kpi-icon icon-cyan">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+                    </div>
+                    <div class="kpi-details">
+                        <p class="kpi-title">Grid Carbon Intensity</p>
+                        <h3 class="kpi-value">382 <span>gCO2/kWh</span></h3>
+                        <p class="kpi-trend neutral"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line></svg> Stable current grid mix</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Chart Section -->
+            <section class="charts-layout carbon-layout">
+                <!-- CO2 Emission Trend Graph -->
+                <div class="chart-card glass-card forecast-chart">
+                    <div class="chart-header">
+                        <div>
+                            <h3>Monthly CO<sub>2</sub> Emissions Trend</h3>
+                            <p class="sub-title">Tracking your footprint over time vs Target Goal</p>
+                        </div>
+                        <div class="legend-custom">
+                            <span class="legend-item"><span class="dot actual"></span>Emissions (kg CO2)</span>
+                            <span class="legend-item"><span class="dot target"></span>Efficiency Target</span>
+                        </div>
+                    </div>
+                    <div class="chart-container large-chart">
+                        <canvas id="co2TrendChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Environmental Insights -->
+                <div class="ai-recommendations glass-card">
+                    <div class="chart-header">
+                        <h3>Impact Equivalencies</h3>
+                    </div>
+                    
+                    <div class="recommendation-list">
+                        <!-- Stat 1 -->
+                        <div class="rec-card">
+                            <div class="rec-icon icon-yellow"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg></div>
+                            <div class="rec-content">
+                                <h4>Gasoline Consumed</h4>
+                                <p>Your YTD energy equals roughly <strong>159 Gallons</strong> of gasoline burned by a car.</p>
+                            </div>
+                        </div>
+
+                        <!-- Stat 2 -->
+                        <div class="rec-card">
+                            <div class="rec-icon icon-blue"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M22 12A10 10 0 0 0 12 2v10z"></path></svg></div>
+                            <div class="rec-content">
+                                <h4>Coal Equivalency</h4>
+                                <p>Your usage is equivalent to burning <strong>1,410 lbs</strong> of coal.</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Offset Action -->
+                        <div class="offset-action">
+                            <div class="progress-container">
+                                <div class="progress-details">
+                                    <span>Offset Goal</span>
+                                    <span>25%</span>
+                                </div>
+                                <div class="progress-bar-bg">
+                                    <div class="progress-bar-fill" style="width: 25%;"></div>
+                                </div>
+                            </div>
+                            <button class="action-btn-fill">Purchase Carbon Offsets</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Chart.js and Custom Script -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="{{ url_for('static', filename='carbon.js') }}"></script>
+</body>
+</html>
+
+
+
+
